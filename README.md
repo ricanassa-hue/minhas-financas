@@ -22,27 +22,24 @@ tools/dc2jsx.py     conversor protótipo → View.jsx
 ## Configuração (uma vez)
 
 ### 1. Supabase
-1. Crie um projeto em [supabase.com](https://supabase.com).
-2. Em **SQL Editor**, cole e rode o arquivo `supabase/schema.sql`.
-3. Em **Project Settings → API**, copie a **Project URL** e a **anon public key**.
+Projeto: `iwzzjwywciqxjdvkjwvs` (região São Paulo). As tabelas de `supabase/schema.sql` já foram criadas.
+A URL e a chave publicável estão em `src/lib/supabase.js`.
 
 ### 2. Login com Google
 1. No [Google Cloud Console](https://console.cloud.google.com/apis/credentials), crie (ou escolha) um projeto.
 2. Configure a **Tela de consentimento OAuth** (tipo *Externo*, nome do app, seu e-mail).
 3. Em **Credenciais → Criar credenciais → ID do cliente OAuth → Aplicativo da Web**:
-   - **URIs de redirecionamento autorizados:** `https://SEU-PROJETO.supabase.co/auth/v1/callback`
+   - **URIs de redirecionamento autorizados:** `https://iwzzjwywciqxjdvkjwvs.supabase.co/auth/v1/callback`
 4. Copie o **Client ID** e o **Client Secret**.
 5. No Supabase, em **Authentication → Sign In / Providers → Google**, ative e cole o Client ID e o Secret.
 6. No Supabase, em **Authentication → URL Configuration**:
-   - **Site URL:** `https://SEU-USUARIO.github.io/financas-pessoais/`
-   - **Redirect URLs:** adicione `https://SEU-USUARIO.github.io/financas-pessoais/` e `http://localhost:5173/`
+   - **Site URL:** `https://ricanassa-hue.github.io/minhas-financas/`
+   - **Redirect URLs:** adicione `https://ricanassa-hue.github.io/minhas-financas/` e `http://localhost:5173/`
 
 ### 3. GitHub Pages
 1. No repositório: **Settings → Pages → Source: GitHub Actions**.
-2. **Settings → Secrets and variables → Actions → Variables**, crie:
-   - `VITE_SUPABASE_URL`
-   - `VITE_SUPABASE_ANON_KEY`
-3. Todo push na branch `main` publica o app em `https://SEU-USUARIO.github.io/financas-pessoais/`.
+2. Todo push na branch `main` publica o app em `https://ricanassa-hue.github.io/minhas-financas/`.
+3. (Opcional) para apontar para outro projeto Supabase, crie as variáveis `VITE_SUPABASE_URL` e `VITE_SUPABASE_ANON_KEY` em **Settings → Secrets and variables → Actions → Variables**.
 
 ## Rodar localmente
 
