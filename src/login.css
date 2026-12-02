@@ -1,0 +1,60 @@
+/* ===== Login: celular (padrão) ===== */
+.login-wrap { min-height: 100dvh; font-family: Inter, system-ui, sans-serif; }
+.login-wrap .h { font-family: 'Space Grotesk', sans-serif; letter-spacing: -0.02em; }
+.login-art, .lp-title-d, .lp-sub-d { display: none; }
+.login-panel { max-width: 480px; margin: 0 auto; min-height: 100dvh; background: #111214; color: #fff; display: flex; flex-direction: column; justify-content: flex-end; padding: 28px 24px 40px; box-sizing: border-box; }
+.lp-inner { display: flex; flex-direction: column; }
+.lp-logo { width: 64px; height: 64px; border-radius: 20px; background: #D4F466; color: #111214; display: grid; place-items: center; margin-bottom: 20px; }
+.login-panel h1 { font-size: 34px; font-weight: 700; line-height: 1.1; margin: 0 0 10px; }
+.login-panel p { margin: 0; }
+.lp-sub-m { font-size: 15px; color: #B9BAC0; margin-bottom: 28px !important; }
+.lp-btn { height: 56px; border-radius: 16px; background: #fff; color: #111214; font-size: 16px; font-weight: 700; display: flex; align-items: center; justify-content: center; gap: 12px; cursor: pointer; }
+.lp-btn:disabled { opacity: .7; cursor: default; }
+.lp-err { color: #FF8A80; font-size: 14px; margin-top: 14px !important; }
+.lp-note { font-size: 12px; color: #8E8F96; margin-top: 18px !important; display: flex; align-items: center; justify-content: center; gap: 6px; text-align: center; }
+
+/* ===== Login: computador ===== */
+@media (min-width: 1024px) {
+  .login-wrap { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); background: #F2F1EC; }
+  .login-art { display: flex; flex-direction: column; justify-content: space-between; background: #111214; color: #fff; padding: 40px 56px; position: relative; overflow: hidden; min-height: 100vh; box-sizing: border-box; }
+  .login-art::before { content: ''; position: absolute; right: -140px; top: -140px; width: 420px; height: 420px; border-radius: 999px; background: #D4F466; opacity: .12; }
+  .la-brand { display: flex; align-items: center; gap: 10px; position: relative; }
+  .la-brand span { width: 40px; height: 40px; border-radius: 12px; background: #D4F466; color: #111214; display: grid; place-items: center; }
+  .la-brand b { font-size: 22px; }
+  .la-body { position: relative; max-width: 560px; }
+  .la-body h2 { font-size: 52px; line-height: 1.05; margin: 0 0 32px; font-weight: 700; }
+  .la-body ul { list-style: none; padding: 0; margin: 0 0 40px; display: flex; flex-direction: column; gap: 18px; }
+  .la-body li { display: flex; gap: 14px; align-items: flex-start; }
+  .la-body li > span { width: 40px; height: 40px; border-radius: 12px; background: #1E1F24; color: #D4F466; display: grid; place-items: center; flex: none; }
+  .la-body li b { display: block; font-size: 16px; margin-bottom: 2px; }
+  .la-body li small { font-size: 14px; color: #B9BAC0; line-height: 1.45; }
+  .la-mock { display: grid; grid-template-columns: 1.3fr 1fr; gap: 12px; }
+  .lm-main, .lm-card, .lm-bars { background: #1E1F24; border-radius: 20px; padding: 18px; }
+  .lm-main small, .lm-card small { font-size: 12px; color: #B9BAC0; }
+  .lm-val { font-size: 30px; font-weight: 700; margin: 6px 0 16px; }
+  .lm-row { display: flex; gap: 10px; }
+  .lm-row span { flex: 1; background: #2A2B31; border-radius: 12px; padding: 10px; font-size: 12px; color: #B9BAC0; display: flex; align-items: center; gap: 6px; }
+  .lm-row i { width: 14px; height: 14px; border-radius: 999px; }
+  .lm-row i.up { background: #D4F466; }
+  .lm-row i.down { background: #FF8A80; }
+  .lm-side { display: flex; flex-direction: column; gap: 12px; }
+  .lm-card { background: #4B0A7A; display: flex; flex-direction: column; gap: 4px; position: relative; }
+  .lm-card b { font-size: 18px; }
+  .lm-card em { position: absolute; right: 16px; top: 18px; width: 18px; height: 13px; border-radius: 3px; background: #E6D38C; }
+  .lm-bars { display: flex; align-items: flex-end; gap: 8px; height: 96px; box-sizing: border-box; }
+  .lm-bars i { flex: 1; border-radius: 6px; background: #3A3B42; max-height: 100%; }
+  .lm-bars i:last-child { background: #D4F466; }
+  .la-foot { position: relative; font-size: 13px; color: #8E8F96; }
+
+  .login-panel { max-width: none; margin: 0; min-height: 100vh; background: #F2F1EC; color: #111214; justify-content: center; align-items: center; padding: 40px; }
+  .lp-inner { width: 100%; max-width: 400px; background: #fff; border-radius: 28px; padding: 40px 36px; box-shadow: 0 20px 60px rgba(17,18,20,.08); }
+  .lp-logo { width: 56px; height: 56px; border-radius: 18px; background: #111214; color: #D4F466; margin-bottom: 24px; }
+  .lp-title-m, .lp-sub-m { display: none; }
+  .lp-title-d { display: block; font-size: 32px; margin: 0 0 8px !important; }
+  .lp-sub-d { display: block; font-size: 15px; color: #5F6168; margin-bottom: 28px !important; }
+  .lp-btn { background: #111214; color: #fff; }
+  .lp-btn svg { background: #fff; border-radius: 999px; padding: 3px; width: 26px; height: 26px; box-sizing: border-box; }
+  .lp-btn:hover:not(:disabled) { background: #2A2B31; }
+  .lp-err { color: #B4232A; }
+  .lp-note { color: #5F6168; }
+}

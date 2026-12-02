@@ -1,7 +1,17 @@
 import React, { useState } from 'react';
 import { supabase } from './lib/supabase';
+import './login.css';
 
-const WALLET = 'M3 7a2 2 0 0 1 2-2h13v4M3 7v11a2 2 0 0 0 2 2h15V9H5a2 2 0 0 1-2-2zM16 14.5h.01';
+const P = {
+  wallet: 'M3 7a2 2 0 0 1 2-2h13v4M3 7v11a2 2 0 0 0 2 2h15V9H5a2 2 0 0 1-2-2zM16 14.5h.01',
+  bolt: 'M13 3 4 14h7l-1 7 9-11h-7z',
+  card: 'M3 6h18v12H3zM3 10h18M7 15h4',
+  pie: 'M21 12A9 9 0 1 1 12 3v9zM15 3.5A9 9 0 0 1 20.5 9H15z',
+  lock: 'M6 11h12v10H6zM8 11V7a4 4 0 0 1 8 0v4',
+};
+const Ic = ({ d, size = 20, sw }) => (
+  <svg className="ic" width={size} height={size} viewBox="0 0 24 24" aria-hidden="true" style={sw ? { strokeWidth: sw } : undefined}><path d={d} /></svg>
+);
 
 export default function Login() {
   const [busy, setBusy] = useState(false);
@@ -18,18 +28,48 @@ export default function Login() {
   };
 
   return (
-    <div style={{ maxWidth: 480, margin: '0 auto', minHeight: '100dvh', background: '#111214', color: '#fff', display: 'flex', flexDirection: 'column', justifyContent: 'flex-end', padding: '28px 24px 40px', boxSizing: 'border-box' }}>
-      <span style={{ width: 64, height: 64, borderRadius: 20, background: '#D4F466', color: '#111214', display: 'grid', placeItems: 'center', marginBottom: 20 }}>
-        <svg className="ic" width="30" height="30" viewBox="0 0 24 24" aria-hidden="true" style={{ strokeWidth: 2.2 }}><path d={WALLET} /></svg>
-      </span>
-      <h1 className="h" style={{ fontSize: 34, fontWeight: 700, lineHeight: 1.1, margin: '0 0 10px' }}>Seu dinheiro,<br />sob controle.</h1>
-      <p style={{ fontSize: 15, color: '#B9BAC0', margin: '0 0 28px' }}>Lançamentos rápidos, faturas organizadas e saldos sempre em dia.</p>
-      <button onClick={signIn} disabled={busy} style={{ height: 56, borderRadius: 16, background: '#fff', color: '#111214', fontSize: 16, fontWeight: 700, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 12, opacity: busy ? 0.7 : 1 }}>
-        <GoogleIcon />
-        {busy ? 'Abrindo o Google…' : 'Entrar com Google'}
-      </button>
-      {error && <p role="alert" style={{ color: '#FF8A80', fontSize: 14, marginTop: 14 }}>{error}</p>}
-      <p style={{ fontSize: 12, color: '#8E8F96', marginTop: 18, textAlign: 'center' }}>Seus dados ficam protegidos e só você tem acesso a eles.</p>
+    <div className="login-wrap">
+      {/* apresentação (só no computador) */}
+      <section className="login-art" aria-hidden="true">
+        <div className="la-brand"><span><Ic d={P.wallet} size={20} sw={2.2} /></span><b className="h">Finanças</b></div>
+        <div className="la-body">
+          <h2 className="h">Seu dinheiro,<br />sob controle.</h2>
+          <ul>
+            <li><span><Ic d={P.bolt} size={18} /></span><div><b>Lançamento em 3 toques</b><small>Valor, categoria e pronto. O app lembra da última conta usada.</small></div></li>
+            <li><span><Ic d={P.card} size={18} /></span><div><b>Faturas organizadas por mês</b><small>Cada compra cai na fatura certa, com aviso antes do vencimento.</small></div></li>
+            <li><span><Ic d={P.pie} size={18} /></span><div><b>Resumo e orçamento</b><small>Veja para onde foi o dinheiro e quanto sobra no mês.</small></div></li>
+          </ul>
+          <div className="la-mock">
+            <div className="lm-main">
+              <small>Saldo atual em contas</small>
+              <div className="lm-val h">R$ ••••••</div>
+              <div className="lm-row"><span><i className="up" />Receitas</span><span><i className="down" />Despesas</span></div>
+            </div>
+            <div className="lm-side">
+              <div className="lm-card"><small>Fatura de dezembro</small><b className="h">Aberta</b><em /></div>
+              <div className="lm-bars">{[46, 62, 38, 70, 54, 84].map((h, i) => <i key={i} style={{ height: h }} />)}</div>
+            </div>
+          </div>
+        </div>
+        <small className="la-foot">Uso pessoal · seus dados ficam só com você</small>
+      </section>
+
+      {/* entrada */}
+      <section className="login-panel">
+        <div className="lp-inner">
+          <span className="lp-logo"><Ic d={P.wallet} size={30} sw={2.2} /></span>
+          <h1 className="h lp-title-m">Seu dinheiro,<br />sob controle.</h1>
+          <h1 className="h lp-title-d">Entrar</h1>
+          <p className="lp-sub-m">Lançamentos rápidos, faturas organizadas e saldos sempre em dia.</p>
+          <p className="lp-sub-d">Use sua conta Google para acessar suas finanças.</p>
+          <button className="lp-btn" onClick={signIn} disabled={busy}>
+            <GoogleIcon />
+            {busy ? 'Abrindo o Google…' : 'Entrar com Google'}
+          </button>
+          {error && <p role="alert" className="lp-err">{error}</p>}
+          <p className="lp-note"><Ic d={P.lock} size={14} />Seus dados ficam protegidos e só você tem acesso a eles.</p>
+        </div>
+      </section>
     </div>
   );
 }
