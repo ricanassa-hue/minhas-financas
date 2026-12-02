@@ -467,7 +467,7 @@ export default function View({ v }) {
       </React.Fragment>))}
     </div>
     <div style={{ textAlign: 'center', margin: '10px 0 8px' }}>
-      <div className="h" style={{ fontSize: '40px', fontWeight: '700', color: v.sAccent }}>{v.amtStr}</div>
+      {v.deskAmt ? (<div className="amt-field" style={{ color: v.sAccent }}><span className="h">R$</span><input className="h" aria-label="Valor" inputMode="numeric" autoFocus placeholder="0,00" value={v.amtInput} onChange={v.onAmtInput} onKeyDown={v.onAmtKey} style={{ color: v.sAccent }} /></div>) : (<div className="h" style={{ fontSize: '40px', fontWeight: '700', color: v.sAccent }}>{v.amtStr}</div>)}
       <div style={{ fontSize: '12px', color: '#5F6168' }}>{v.sheetHint}</div>
     </div>
     {(v.notTransfer) && (<>

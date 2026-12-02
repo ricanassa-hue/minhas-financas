@@ -89,6 +89,10 @@ export default class App extends Component {
     return {
       ...v,
       userName: this.props.userName, userEmail: this.props.userEmail,
+      deskAmt: this.state.desk,
+      amtInput: this.state.cents ? (parseInt(this.state.cents, 10) / 100).toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) : '',
+      onAmtInput: (e) => this.setState({ cents: e.target.value.replace(/\D/g, '').replace(/^0+/, '').slice(0, 11) }),
+      onAmtKey: (e) => { if (e.key === 'Enter') { e.preventDefault(); this.save(false); } else if (e.key === 'Escape') this.setState({ sheet: false }); },
       loggedOut: false, doLogout: signOut,
       ...(this.state.ob === 1 ? { obBack: signOut, obBackLabel: 'Sair' } : {}),
     };
@@ -103,7 +107,7 @@ export default class App extends Component {
     return (
       <>
         <DesktopView v={v} />
-        {overlay ? <div className="overlay-host" onClick={(e) => { if (e.target === e.currentTarget) closeTop(v); }}><View v={v} />{v.sheet && !v.cal && <div className="kbd-hint">Dica: digite o valor no teclado · <b>Enter</b> salva · <b>Esc</b> fecha</div>}</div> : v.hasToast && <div className="desk-toast" role="status">{v.toast}</div>}
+        {overlay ? <div className="overlay-host" onClick={(e) => { if (e.target === e.currentTarget) closeTop(v); }}><View v={v} />{v.sheet && !v.cal && <div className="kbd-hint"><b>Enter</b> salva · <b>Esc</b> fecha</div>}</div> : v.hasToast && <div className="desk-toast" role="status">{v.toast}</div>}
       </>
     );
   }

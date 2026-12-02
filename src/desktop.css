@@ -199,7 +199,17 @@
 /* telas do celular abertas por cima (lançamento rápido, formulários, calendário…) */
 .overlay-host { position: fixed; inset: 0; z-index: 50; display: flex; align-items: center; justify-content: center; background: rgba(17,18,20,.45); }
 .overlay-host .app-root [style*="rgba(17, 18, 20, 0.45)"], .overlay-host .app-root [style*="rgba(17, 18, 20, 0.35)"] { background: transparent !important; }
-.overlay-host .app-root { height: min(880px, 96vh) !important; border-radius: 28px; background: transparent !important; }
+.overlay-host .app-root { height: 100vh !important; background: transparent !important; }
+/* janelas sempre centralizadas na tela (no celular elas sobem de baixo) */
+.overlay-host .app-root [style*="rgba(17, 18, 20"] { display: flex !important; align-items: center; justify-content: center; padding: 20px 0; box-sizing: border-box; }
+.overlay-host .app-root [style*="28px 28px 0"] { position: relative !important; left: auto !important; right: auto !important; bottom: auto !important; width: 100%; border-radius: 28px !important; max-height: calc(100vh - 40px); overflow-y: auto; box-shadow: 0 30px 80px rgba(0,0,0,.25); }
+/* sem teclado numérico no computador: o valor é digitado no campo */
+.overlay-host .app-root div:has(> .key) { display: none !important; }
+.amt-field { display: flex; align-items: baseline; justify-content: center; gap: 8px; border-bottom: 2px solid #EEEDE7; margin: 0 auto 6px; max-width: 320px; padding-bottom: 4px; }
+.amt-field:focus-within { border-color: currentColor; }
+.amt-field span { font-size: 28px; font-weight: 600; }
+.amt-field input { width: 230px; border: 0; outline: none; background: transparent; font-size: 44px; font-weight: 700; text-align: left; }
+.amt-field input::placeholder { color: #D9D7CF; }
 .overlay-host .app-root > .scr, .overlay-host .nav-bar { display: none !important; }
 .overlay-host .app-root { max-width: 600px !important; }
 /* no computador: todas as categorias e contas visíveis, sem rolagem lateral */
@@ -217,3 +227,4 @@
 
 .kbd-hint { position: fixed; top: 16px; left: 50%; transform: translateX(-50%); color: #fff; font-size: 13px; background: rgba(17,18,20,.7); padding: 8px 14px; border-radius: 999px; white-space: nowrap; }
 .overlay-host { flex-direction: column; }
+.overlay-host .app-root [style*="bottom: 150px"] { position: relative !important; left: auto !important; right: auto !important; bottom: auto !important; width: calc(100% - 32px); }

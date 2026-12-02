@@ -133,5 +133,8 @@ for m in TOKEN.finditer(body):
 jsx = ''.join(out).strip()
 # ganchos para a versão desktop (raiz do app e barra de navegação)
 jsx = jsx.replace("<div style={{ width: '100%', maxWidth: '480px'", "<div className=\"app-root\" style={{ width: '100%', maxWidth: '480px'", 1)
+# no computador o valor do lançamento é um campo de digitar (sem teclado numérico na tela)
+jsx = jsx.replace("<div className=\"h\" style={{ fontSize: '40px', fontWeight: '700', color: v.sAccent }}>{v.amtStr}</div>",
+  "{v.deskAmt ? (<div className=\"amt-field\" style={{ color: v.sAccent }}><span className=\"h\">R$</span><input className=\"h\" aria-label=\"Valor\" inputMode=\"numeric\" autoFocus placeholder=\"0,00\" value={v.amtInput} onChange={v.onAmtInput} onKeyDown={v.onAmtKey} style={{ color: v.sAccent }} /></div>) : (<div className=\"h\" style={{ fontSize: '40px', fontWeight: '700', color: v.sAccent }}>{v.amtStr}</div>)}", 1)
 jsx = jsx.replace("<div style={{ position: 'absolute', left: '0', right: '0', bottom: '0', height: '84px'", "<div className=\"nav-bar\" style={{ position: 'absolute', left: '0', right: '0', bottom: '0', height: '84px'", 1)
 print('import React from "react";\n\nexport default function View({ v }) {\n  return (\n<>' + jsx + '</>\n  );\n}')
