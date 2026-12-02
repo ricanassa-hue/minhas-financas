@@ -71,7 +71,7 @@ const billInfo = (c, K, tx) => {
 };
 const LOGO_BASE = import.meta.env.BASE_URL + 'logos/';
 const LOGOS = {
-  nubank:{ bg:'#820AD1', img:LOGO_BASE + 'nubank-w.png' }, xp:{ bg:'#000000', img:LOGO_BASE + 'xp.png' },
+  nubank:{ bg:'#820AD1', img:LOGO_BASE + 'nubank-w.png' }, xp:{ bg:'#000000', img:LOGO_BASE + 'xp-w.png' },
   inter:{ bg:'#FF7A00', img:LOGO_BASE + 'inter-w.png' }, sofisa:{ bg:'#FFFFFF', img:LOGO_BASE + 'sofisa.png' },
   c6:{ bg:'#1A1A1A', img:LOGO_BASE + 'c6-w.png' }
 };

@@ -131,4 +131,7 @@ for m in TOKEN.finditer(body):
             out.append('<%s%s>' % (tag, a))
 
 jsx = ''.join(out).strip()
+# ganchos para a versão desktop (raiz do app e barra de navegação)
+jsx = jsx.replace("<div style={{ width: '100%', maxWidth: '480px'", "<div className=\"app-root\" style={{ width: '100%', maxWidth: '480px'", 1)
+jsx = jsx.replace("<div style={{ position: 'absolute', left: '0', right: '0', bottom: '0', height: '84px'", "<div className=\"nav-bar\" style={{ position: 'absolute', left: '0', right: '0', bottom: '0', height: '84px'", 1)
 print('import React from "react";\n\nexport default function View({ v }) {\n  return (\n<>' + jsx + '</>\n  );\n}')

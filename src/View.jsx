@@ -2,7 +2,7 @@ import React from "react";
 
 export default function View({ v }) {
   return (
-<><div style={{ width: '100%', maxWidth: '480px', height: '100dvh', margin: '0 auto', position: 'relative', overflow: 'hidden', background: '#F2F1EC', fontFamily: 'Inter, system-ui, sans-serif', color: '#111214' }}>
+<><div className="app-root" style={{ width: '100%', maxWidth: '480px', height: '100dvh', margin: '0 auto', position: 'relative', overflow: 'hidden', background: '#F2F1EC', fontFamily: 'Inter, system-ui, sans-serif', color: '#111214' }}>
 
 {/* ============ INÍCIO ============ */}
 {(v.isHome) && (<>
@@ -439,7 +439,7 @@ export default function View({ v }) {
 </>)}
 
 {/* ============ NAV ============ */}
-<div style={{ position: 'absolute', left: '0', right: '0', bottom: '0', height: '84px', background: '#fff', borderTop: '1px solid #E4E2DA', display: 'flex', alignItems: 'flex-start', padding: '6px 8px 0', boxSizing: 'border-box' }}>
+<div className="nav-bar" style={{ position: 'absolute', left: '0', right: '0', bottom: '0', height: '84px', background: '#fff', borderTop: '1px solid #E4E2DA', display: 'flex', alignItems: 'flex-start', padding: '6px 8px 0', boxSizing: 'border-box' }}>
   {(v.navL || []).map((n, $index) => (<React.Fragment key={$index}>
     <button className={n.cls} onClick={n.go}><svg className="ic" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d={n.icon} /></svg>{n.label}</button>
   </React.Fragment>))}

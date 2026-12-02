@@ -1,21 +1,30 @@
 import React from 'react';
 import View from './View';
+import DesktopView from './DesktopView';
+import './desktop.css';
 import { Component, isInv } from './logic';
 import { supabase } from './lib/supabase';
 import { loadAll, syncCollection } from './lib/data';
 
 const KEYS = ['accs', 'cards', 'cats', 'tx'];
+const DESK_QUERY = '(min-width: 1024px)';
+const isDeskNow = () => typeof window !== 'undefined' && window.matchMedia && window.matchMedia(DESK_QUERY).matches;
 const readHide = () => { try { return localStorage.getItem('fin.hide') === '1'; } catch { return false; } };
 
 export default class App extends Component {
   constructor(props) {
     super(props);
-    this.state = { ...this.state, loading: true, loadError: '', hide: readHide() };
+    this.state = { ...this.state, loading: true, loadError: '', hide: readHide(), desk: isDeskNow() };
     this.synced = { accs: [], cards: [], cats: [], tx: [] };
     this.queue = Promise.resolve();
   }
 
   async componentDidMount() {
+    if (window.matchMedia) {
+      this.mq = window.matchMedia(DESK_QUERY);
+      this.onMq = () => this.setState({ desk: this.mq.matches });
+      this.mq.addEventListener('change', this.onMq);
+    }
     try {
       const data = await loadAll();
       this.synced = data;
@@ -32,6 +41,10 @@ export default class App extends Component {
     } catch (e) {
       this.setState({ loading: false, loadError: e.message || String(e) });
     }
+  }
+
+  componentWillUnmount() {
+    if (this.mq) this.mq.removeEventListener('change', this.onMq);
   }
 
   componentDidUpdate() {
@@ -62,8 +75,30 @@ export default class App extends Component {
   render() {
     if (this.state.loading) return <Splash text="Carregando suas finanças…" />;
     if (this.state.loadError) return <Splash text={'Erro ao carregar os dados: ' + this.state.loadError} />;
-    return <View v={this.renderVals()} />;
+    const v = this.renderVals();
+    if (!this.state.desk) return <View v={v} />;
+    const overlay = v.sheet || v.parcSheet || v.paySheet || v.cardForm || v.accForm || v.editing || v.cal || v.bpOpen || v.logoutAsk || v.obOpen || v.isImport;
+    return (
+      <>
+        <DesktopView v={v} />
+        {overlay ? <div className="overlay-host" onClick={(e) => { if (e.target === e.currentTarget) closeTop(v); }}><View v={v} /></div> : v.hasToast && <div className="desk-toast" role="status">{v.toast}</div>}
+      </>
+    );
   }
+}
+
+// clique fora da janela (no computador) fecha o que estiver aberto por cima
+function closeTop(v) {
+  if (v.cal) return v.closeCal();
+  if (v.logoutAsk) return v.cancelLogout();
+  if (v.bpOpen) return v.bpClose();
+  if (v.editing) return v.closeEdit();
+  if (v.paySheet) return v.closePay();
+  if (v.cardForm) return v.closeCardForm();
+  if (v.accForm) return v.closeAccForm();
+  if (v.parcSheet) return v.closeParc();
+  if (v.sheet) return v.closeSheet();
+  return undefined;
 }
 
 export function Splash({ text }) {
