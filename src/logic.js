@@ -76,6 +76,8 @@ const LOGOS = {
   c6:{ bg:'#1A1A1A', img:LOGO_BASE + 'c6-w.png' }
 };
 const isInv = (a) => a.kind === 'Investimentos';
+// reconhece o banco pelo nome para mostrar a logo
+const bankOf = (name) => { const u = String(name).toLowerCase(); return /nubank|^nu\b/.test(u) ? 'nubank' : /\bxp\b/.test(u) ? 'xp' : /inter\b/.test(u) ? 'inter' : /sofisa/.test(u) ? 'sofisa' : /\bc6\b/.test(u) ? 'c6' : undefined; };
 
 /* ---------- importação ---------- */
 const KW = { mercado:['PAO DE ACUCAR','CARREFOUR','ATACADAO','ASSAI','MERCADO','EXTRA','SUPER'], alim:['IFOOD','RESTAURANTE','RAPPI','BURGER','PADARIA','LANCH','PIZZ','CAFE'],
@@ -220,15 +222,15 @@ export class Component extends DCLogic {
     if (!name) { this.flash('Dê um nome à conta'); return; }
     const bal = money(s.afBal);
     const short = name.split(' ')[0].toLowerCase().slice(0, 4);
-    const accs = s.accForm === 'new' ? [...s.accs, { id:'ac' + Date.now(), name, short, kind:s.afKind, bal, color:s.afColor }]
-      : s.accs.map((a) => (a.id === s.accForm ? { ...a, name, short, kind:s.afKind, bal, color:s.afColor } : a));
+    const accs = s.accForm === 'new' ? [...s.accs, { id:'ac' + Date.now(), bank:bankOf(name), name, short, kind:s.afKind, bal, color:s.afColor }]
+      : s.accs.map((a) => (a.id === s.accForm ? { ...a, bank:bankOf(name) || a.bank, name, short, kind:s.afKind, bal, color:s.afColor } : a));
     this.setState({ accs, accForm:null });
     this.flash(s.accForm === 'new' ? 'Conta cadastrada' : 'Conta atualizada');
   }
   saveCard() {
     const s = this.state, name = s.cfName.trim();
     if (!name) { this.flash('Dê um nome ao cartão'); return; }
-    const data = { name, color:s.cfColor, limit:money(s.cfLimit), close:+s.cfClose, due:+s.cfDue, remind:s.cfRemindD, short:name.split(' ')[0].toLowerCase().slice(0, 5) };
+    const data = { bank:bankOf(name) || (s.cards.find((c) => c.id === s.cardForm) || {}).bank, name, color:s.cfColor, limit:money(s.cfLimit), close:+s.cfClose, due:+s.cfDue, remind:s.cfRemindD, short:name.split(' ')[0].toLowerCase().slice(0, 5) };
     const cards = s.cardForm === 'new' ? [...s.cards, { id:'cc' + Date.now(), ...data }] : s.cards.map((c) => (c.id === s.cardForm ? { ...c, ...data } : c));
     this.setState({ cards, cardForm:null });
     this.flash(s.cardForm === 'new' ? 'Cartão cadastrado' : 'Cartão atualizado');
