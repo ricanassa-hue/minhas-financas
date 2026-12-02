@@ -26,7 +26,7 @@ export default function View({ v }) {
     </div>
   </React.Fragment>))}
   <div style={{ background: '#111214', color: '#fff', borderRadius: '28px', padding: '22px', position: 'relative', overflow: 'hidden' }}>
-    <div style={{ position: 'absolute', right: '-40px', top: '-40px', width: '160px', height: '160px', borderRadius: '999px', background: v.accent, opacity: '0.14' }}></div>
+    <div style={{ position: 'absolute', right: '-40px', top: '-40px', width: '160px', height: '160px', borderRadius: '999px', background: v.accent, opacity: '0.14', pointerEvents: 'none' }}></div>
     <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
       <div style={{ fontSize: '14px', color: '#B9BAC0' }}>Saldo atual em contas</div>
       <button onClick={v.toggleHide} aria-label="Mostrar ou ocultar saldos" style={{ width: '44px', height: '36px', display: 'grid', placeItems: 'center', color: '#fff' }}><svg className="ic" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d={v.eyeIcon} /></svg></button>

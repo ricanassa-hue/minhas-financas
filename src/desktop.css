@@ -68,7 +68,7 @@
 .remind div { flex: 1; display: flex; flex-direction: column; }
 .remind small { color: #3F4147; font-size: 13px; }
 .hero { position: relative; overflow: hidden; background: #111214; color: #fff; border-radius: 28px; padding: 28px; display: flex; flex-direction: column; }
-.hero-glow { position: absolute; right: -60px; top: -60px; width: 240px; height: 240px; border-radius: 999px; opacity: .14; }
+.hero-glow { pointer-events: none; position: absolute; right: -60px; top: -60px; width: 240px; height: 240px; border-radius: 999px; opacity: .14; }
 .hero-top { color: #B9BAC0; font-size: 15px; }
 .hero-val { font-size: 52px; font-weight: 700; margin: 4px 0 22px; }
 .hero-stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
