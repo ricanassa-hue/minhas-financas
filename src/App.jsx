@@ -25,6 +25,7 @@ export default class App extends Component {
       this.onMq = () => this.setState({ desk: this.mq.matches });
       this.mq.addEventListener('change', this.onMq);
     }
+    window.addEventListener('keydown', this.onKey);
     try {
       const data = await loadAll();
       this.synced = data;
@@ -45,7 +46,28 @@ export default class App extends Component {
 
   componentWillUnmount() {
     if (this.mq) this.mq.removeEventListener('change', this.onMq);
+    window.removeEventListener('keydown', this.onKey);
   }
+
+  // no computador, o valor do lançamento rápido pode ser digitado direto no teclado
+  onKey = (e) => {
+    const s = this.state;
+    if (!s.desk || !s.sheet || s.cal) return;
+    const tag = (e.target && e.target.tagName) || '';
+    if (tag === 'INPUT' || tag === 'SELECT' || tag === 'TEXTAREA') return;
+    if (/^[0-9]$/.test(e.key)) {
+      e.preventDefault();
+      if (s.cents.length < 9) this.setState({ cents:(s.cents + e.key).replace(/^0+/, '') });
+    } else if (e.key === 'Backspace') {
+      e.preventDefault();
+      this.setState({ cents:s.cents.slice(0, -1) });
+    } else if (e.key === 'Enter') {
+      e.preventDefault();
+      this.save(false);
+    } else if (e.key === 'Escape') {
+      this.setState({ sheet:false });
+    }
+  };
 
   componentDidUpdate() {
     if (this.state.loading || this.state.loadError) return;
@@ -81,7 +103,7 @@ export default class App extends Component {
     return (
       <>
         <DesktopView v={v} />
-        {overlay ? <div className="overlay-host" onClick={(e) => { if (e.target === e.currentTarget) closeTop(v); }}><View v={v} /></div> : v.hasToast && <div className="desk-toast" role="status">{v.toast}</div>}
+        {overlay ? <div className="overlay-host" onClick={(e) => { if (e.target === e.currentTarget) closeTop(v); }}><View v={v} />{v.sheet && !v.cal && <div className="kbd-hint">Dica: digite o valor no teclado · <b>Enter</b> salva · <b>Esc</b> fecha</div>}</div> : v.hasToast && <div className="desk-toast" role="status">{v.toast}</div>}
       </>
     );
   }

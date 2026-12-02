@@ -201,6 +201,12 @@
 .overlay-host .app-root [style*="rgba(17, 18, 20, 0.45)"], .overlay-host .app-root [style*="rgba(17, 18, 20, 0.35)"] { background: transparent !important; }
 .overlay-host .app-root { height: min(880px, 96vh) !important; border-radius: 28px; background: transparent !important; }
 .overlay-host .app-root > .scr, .overlay-host .nav-bar { display: none !important; }
+.overlay-host .app-root { max-width: 600px !important; }
+/* no computador: todas as categorias e contas visíveis, sem rolagem lateral */
+.overlay-host .app-root .row { flex-wrap: wrap; overflow: visible; padding-right: 18px !important; }
+.overlay-host .app-root [style*="linear-gradient"] { display: none !important; }
+.overlay-host .app-root .chip { height: 38px; }
+.overlay-host .app-root .key { height: 46px; }
 .desk-toast { position: fixed; top: 20px; left: 50%; transform: translateX(-50%); z-index: 60; background: #111214; color: #fff; border-radius: 999px; padding: 12px 18px; font-size: 14px; font-weight: 600; box-shadow: 0 8px 24px rgba(0,0,0,.2); }
 
 @media (max-width: 1240px) {
@@ -208,3 +214,6 @@
   .g3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .hero-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
+
+.kbd-hint { position: fixed; top: 16px; left: 50%; transform: translateX(-50%); color: #fff; font-size: 13px; background: rgba(17,18,20,.7); padding: 8px 14px; border-radius: 999px; white-space: nowrap; }
+.overlay-host { flex-direction: column; }
