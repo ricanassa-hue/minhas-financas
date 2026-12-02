@@ -75,3 +75,8 @@ begin
     execute format('create policy "own rows" on public.%I for all to authenticated using (user_id = auth.uid()) with check (user_id = auth.uid())', t);
   end loop;
 end $$;
+
+-- Projetos novos do Supabase não liberam as tabelas para a API automaticamente:
+-- o usuário logado precisa destas permissões (o RLS acima continua filtrando as linhas).
+grant usage on schema public to authenticated;
+grant select, insert, update, delete on public.accounts, public.cards, public.categories, public.transactions to authenticated;
