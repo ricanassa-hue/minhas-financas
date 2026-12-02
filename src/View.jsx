@@ -9,8 +9,8 @@ export default function View({ v }) {
 <div className="scr">
   <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '18px' }}>
     <div>
-      <div style={{ fontSize: '14px', color: '#5F6168' }}>Boa noite</div>
-      <div className="h" style={{ fontSize: '26px', fontWeight: '700' }}>Seu dinheiro</div>
+      <div style={{ fontSize: '14px', color: '#5F6168' }}>Bem-vindo</div>
+      <div className="h" style={{ fontSize: '26px', fontWeight: '700', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis', maxWidth: '190px' }}>{v.userFirst}</div>
     </div>
     <div style={{ display: 'flex', gap: '8px', alignItems: 'center' }}>
       <div style={{ height: '40px', borderRadius: '999px', background: '#fff', display: 'flex', alignItems: 'center', flex: 'none' }}><button onClick={v.prevM} aria-label="Mês anterior" style={{ width: '34px', height: '40px', display: 'grid', placeItems: 'center' }}><svg className="ic" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d={v.ic.back} /></svg></button><span style={{ fontSize: '13px', fontWeight: '700', minWidth: '62px', textAlign: 'center' }}>{v.monthLabel}</span><button onClick={v.nextM} aria-label="Próximo mês" style={{ width: '34px', height: '40px', display: 'grid', placeItems: 'center' }}><svg className="ic" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d={v.ic.chev} /></svg></button></div>

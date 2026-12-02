@@ -88,7 +88,7 @@ export default class App extends Component {
     const signOut = () => supabase.auth.signOut();
     return {
       ...v,
-      userName: this.props.userName, userEmail: this.props.userEmail,
+      userName: this.props.userName, userEmail: this.props.userEmail, userFirst: String(this.props.userName || '').split(/[\s@]/)[0],
       deskAmt: this.state.desk,
       amtInput: this.state.cents ? (parseInt(this.state.cents, 10) / 100).toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) : '',
       onAmtInput: (e) => this.setState({ cents: e.target.value.replace(/\D/g, '').replace(/^0+/, '').slice(0, 11) }),
